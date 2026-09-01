@@ -79,7 +79,7 @@ function svgToPng($svg, $replace=[]) {
 function remove_background($file) {
     $content = file_get_contents($file);
 
-    $api = 'https://tools.sopress.net/remove-background/';
+    $api = 'https://tools.sopress.net/remove-background/?clientId=coworking-medaille-ranking';
 
     $ch = curl_init();
 

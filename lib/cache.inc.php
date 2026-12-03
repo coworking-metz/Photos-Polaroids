@@ -16,10 +16,11 @@ function cloudflareHit($urls=false) {
             'header'  => "Content-type: application/json\r\n",
             'method'  => 'POST',
             'content' => json_encode($data),
+            'timeout' => 2,
         ],
     ];
     $context = stream_context_create($options);
-    file_get_contents('https://cloudflare.coworking-metz.fr/hit', false, $context);
+    @file_get_contents('https://cloudflare.coworking-metz.fr/hit', false, $context);
 }
 
 // function noCacheHeaders() {

@@ -34,9 +34,9 @@ function get_urls($uid)
 function get_polaroid_data($uid)
 {
     $api =
-        "https://wpapi.coworking-metz.fr/api-json-wp/cowo/v1/polaroid/" . $uid;
+        "https://www.coworking-metz.fr/api-json-wp/cowo/v1/polaroid/" . $uid;
 
-    $content = file_get_contents($api);
+    $content = @file_get_contents($api, false, stream_context_create(['http' => ['timeout' => 8]]));
 
     if (!$content) {
         return;

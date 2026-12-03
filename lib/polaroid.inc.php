@@ -55,7 +55,7 @@ function url_to_path($data)
             $item = url_to_path($item);
         }
     } else {
-        $new = str_replace('https://www.coworking-metz.fr/', '/home/coworking/www/', $data);
+        $new = str_replace('https://www.coworking-metz.fr/', '/home/coworking/www/', $data??'');
         if (file_exists($new)) $data = $new;
     }
     return $data;
@@ -277,8 +277,8 @@ function generer_polaroid($data, $params = [])
                 $img,
                 $fontSize,
                 0,
-                $x,
-                $y,
+                intval($x),
+                intval($y),
                 $fontColor,
                 $fontFile,
                 $text

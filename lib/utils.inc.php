@@ -9,7 +9,8 @@ function url_to_file($url){
 
 $GLOBALS['to_temp_file']=[];
 function to_temp_file($data){
-    $tmpfile = tempnam(sys_get_temp_dir(), 'tmp');
+		$tmpdir = '/home/coworking/tmp';
+    $tmpfile = tempnam($tmpdir, 'tmp');
     file_put_contents($tmpfile, $data);
     $GLOBALS['to_temp_file'][]=$tmpfile;
     return $tmpfile;
@@ -28,12 +29,20 @@ function purge_temp_files() {
  */
 function get_content($url) {
     $hash = sha1($url);
-    $filePath = '/tmp/local-get_content-' . $hash;
+	$tmpdir = '/home/coworking/tmp/get_content';
+	if(!is_dir($tmpdir)) {
+		mkdir($tmpdir,0777, true);
+	}
+    $filePath = $tmpdir.'/local-get_content-' . $hash;
 
     // Vérifie si le fichier existe déjà dans /tmp
-    if (!file_exists($filePath)) {
-        $content = file_get_contents($url);
-        file_put_contents($filePath, $content);
+    // An empty content (failed read) is never cached: the empty file would be re-read forever
+    // and the polaroid generation would crash (getimagesize(null)).
+    if (!file_exists($filePath) || filesize($filePath) === 0) {
+        $content = @file_get_contents($url);
+        if ($content !== false && $content !== '') {
+            file_put_contents($filePath, $content);
+        }
     } else {
         $content = file_get_contents($filePath);
     }

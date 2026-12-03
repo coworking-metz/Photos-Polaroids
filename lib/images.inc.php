@@ -56,7 +56,8 @@ function write_and_output_image($image, $quality, $path, $type)
 }
 
 function svgToPng($svg, $replace=[]) {
-    $tmpfile = tempnam(sys_get_temp_dir(), 'svg');
+		$tmpdir = '/home/coworking/tmp';
+    $tmpfile = tempnam($tmpdir, 'svg');
 
     $svgContent = file_get_contents($svg);
     foreach($replace as $k=>$v) {

@@ -26,7 +26,6 @@ function get_urls($uid)
         $all[] = $url;
         $payload['classic'][$size] = $url;
     }
-    cloudflareHit($all);
 
     return $payload;
 }
@@ -343,5 +342,4 @@ function generer_polaroid($data, $params = [])
     imagejpeg($img, null, $taille['quality'] ?? false);
 
     imagedestroy($img);
-    cloudflareHit();
 }

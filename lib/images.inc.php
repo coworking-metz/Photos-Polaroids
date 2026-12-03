@@ -38,7 +38,6 @@ function outputImageWithHeaders($imagePath, $width = null, $quality = 90, $desti
             write_and_output_image($image, $quality, $destinationPath, 'png');
         }
     }
-    cloudflareHit();
     imagedestroy($image);
     exit;
 }

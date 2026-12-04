@@ -8,6 +8,9 @@ $h = 148;
 $bordure = $_GET['bordure']??2.8;
 
 $payload = get_urls($uid);
+$pdfdata = get_polaroid_data($uid);
+if (!$pdfdata) erreur(502);
+photoCache($uid, photoSeed($pdfdata, 'pdf', $bordure));
 
 $image_url = $payload['classic']['big'];
 

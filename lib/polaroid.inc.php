@@ -35,7 +35,23 @@ function get_polaroid_data($uid)
     $api =
         "https://www.coworking-metz.fr/api-json-wp/cowo/v1/polaroid/" . $uid;
 
-    $content = @file_get_contents($api, false, stream_context_create(['http' => ['timeout' => 8]]));
+    // www est sur ce même serveur : on lit l'origine directement (127.0.0.1), pas le cache Cloudflare,
+    // pour que l'ETag reflète l'état réel du membre juste après une invalidation.
+    $content = false;
+    if (function_exists('curl_init')) {
+        $ch = curl_init($api);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 8,
+            CURLOPT_RESOLVE => ['www.coworking-metz.fr:443:127.0.0.1'],
+        ]);
+        $content = curl_exec($ch);
+        if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) !== 200) $content = false;
+        curl_close($ch);
+    }
+    if (!$content) {
+        $content = @file_get_contents($api, false, stream_context_create(['http' => ['timeout' => 8]]));
+    }
 
     if (!$content) {
         return;
